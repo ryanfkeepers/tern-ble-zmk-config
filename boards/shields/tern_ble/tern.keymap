@@ -13,37 +13,29 @@
  *          alphas & combos should be limited to 3x5+2 common core
  *         ╭─────────────────╮                  ╭─────────────────╮
  *     ╭───╯   0   1   2   3 │                  │  4   5   6   7  ╰───╮
- *     │   8   9  10  11  12 │                  │ 13  14  15  16  17  |
- *     |  18  19  20  21     │                  │     22  23  24  25  |
- *     ╰────────────╮ 26  27 |                  | 28  29 ╭────────────╯
+ *     │   8   9  10  11  12 │                  │ 13  14  15  16  17  │
+ *     │  18  19  20  21     │                  │     22  23  24  25  │
+ *     ╰────────────╮ 26  27 │                  │ 28  29 ╭────────────╯
+ *                  ╰────────╯                  ╰────────╯
+ *
+ *                            ACTIVELY USED KEYS
+ *         ╭─────────────────╮                  ╭─────────────────╮
+ *     ╭───╯   -   -   -   - │                  │  -   -   -   -  ╰───╮
+ *     │   8   9  10  11   - │                  │  -  14  15  16  17  │
+ *     │  18  19  20  21     │                  │     22  23  24  25  │
+ *     ╰────────────╮ 26  27 │                  │ 28  29 ╭────────────╯
  *                  ╰────────╯                  ╰────────╯
  *
  */
 
 #define DEF 0
-#define NAV 1
+#define ALPHA2 1
 #define SYM 2
-#define ADJ 3
-#define EXTRA 4
+#define NAV 3
+#define WIN 4
 
 / {
     behaviors {
-        htr: hold_tap_right {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HOLD_TAP_RIGHT";
-            #binding-cells = <2>;
-            tapping-term-ms = <350>;
-            quick_tap_ms = <0>;
-            flavor = "balanced";
-            bindings = <&kp>, <&kp>;
-
-            quick-tap-ms = <175>;
-            global-quick-tap;
-            require-prior-idle-ms = <1000>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <1 13 25 26 14 2 3 15 27 28 16 4 5 17 29>;
-        };
-
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
             label = "HOLD_TAP";
@@ -59,80 +51,148 @@
             hold-trigger-on-release;
         };
 
-        htrs: hold_tap_right_short {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HOLD_TAP_RIGHT_SHORT";
-            #binding-cells = <2>;
-            tapping-term-ms = <500>;
-            quick_tap_ms = <0>;
-            flavor = "balanced";
-            bindings = <&kp>, <&kp>;
-
-            quick-tap-ms = <135>;
-            global-quick-tap;
-            require-prior-idle-ms = <1000>;
-            hold-trigger-on-release;
-            hold-trigger-key-positions = <1 13 25 26 14 2 3 15 27 28 16 4 5 17 29>;
-        };
-
+        // hold for qu, tap for kp
         ht_qu: ht_qu {
             compatible = "zmk,behavior-hold-tap";
-            label = "HT_QU";
             #binding-cells = <2>;
-            tapping-term-ms = <280>;
-            quick_tap_ms = <0>;
-            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
             bindings = <&q_u>, <&kp>;
-
-            quick-tap-ms = <175>;
-            global-quick-tap;
-            require-prior-idle-ms = <0>;
-            hold-trigger-on-release;
+            flavor = "tap-preferred";
         };
 
-        ht_ck: ht_ck {
+        ht: ht {
             compatible = "zmk,behavior-hold-tap";
-            label = "HT_CK";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            quick_tap_ms = <0>;
-            flavor = "tap-preferred";
-            bindings = <&c_k>, <&kp>;
-
-            quick-tap-ms = <175>;
-            global-quick-tap;
-            require-prior-idle-ms = <0>;
-            hold-trigger-on-release;
-        };
-
-        ht_npi: holdtap_noprioridle {
-            compatible = "zmk,behavior-hold-tap";
-            label = "HT_NPI";
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            quick_tap_ms = <0>;
-            flavor = "tap-preferred";
             bindings = <&kp>, <&kp>;
-
-            quick-tap-ms = <175>;
-            global-quick-tap;
-            require-prior-idle-ms = <0>;
-            hold-trigger-on-release;
+            flavor = "tap-preferred";
+            require-prior-idle-ms = <500>;
         };
 
+        // hold tap, no prior idle
+        ht_npi: ht_npi {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ing, tap for kp
         ht_ing: ht_ing {
             compatible = "zmk,behavior-hold-tap";
-            label = "HT_ING";
             #binding-cells = <2>;
             tapping-term-ms = <200>;
-            quick_tap_ms = <0>;
-            flavor = "tap-preferred";
             bindings = <&i_n_g>, <&kp>;
+            flavor = "tap-preferred";
+        };
 
-            quick-tap-ms = <175>;
-            global-quick-tap;
-            require-prior-idle-ms = <0>;
-            hold-trigger-on-release;
+        // hold for ck, tap for kp
+        ht_ck: ht_ck {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&c_k>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for mp, tap for kp
+        ht_mp: ht_mp {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&m_p>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ly, tap for kp
+        ht_ly: ht_ly {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&l_y>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ry, tap for kp
+        ht_ry: ht_ry {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&r_y>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for rm, tap for kp
+        ht_rm: ht_rm {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&r_m>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for sp, tap for kp
+        ht_sp: ht_sp {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&s_p>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for jj, tap for kp
+        ht_jj: ht_jj {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&j_j>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ok, tap for kp
+        ht_ok: ht_ok {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&o_k>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ow, tap for kp
+        ht_ow: ht_ow {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&o_w>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for ct, tap for kp
+        ht_ct: ht_ct {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&c_t>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for gr, tap for kp
+        ht_gr: ht_gr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&g_r>, <&kp>;
+            flavor = "tap-preferred";
+        };
+
+        // hold for mb, tap for kp
+        ht_mb: ht_mb {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            bindings = <&m_b>, <&kp>;
+            flavor = "tap-preferred";
         };
     };
 
@@ -156,85 +216,242 @@
     //
 
     macros {
+        // :=
+        col_eq: col_eq {
+            label = "&COL_EQ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp LS(SEMI)>
+                , <&kp EQUAL>;
+        };
+
+        // qu
         q_u: q_u {
+            label = "&Q_U";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp Q &kp U>;
-            label = "Q_U";
+            tap-ms = <5>;
             wait-ms = <5>;
+            bindings = <&kp Q>
+                , <&kp U>;
         };
 
-        wez_narrow: wez_narrow {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp RA(RC(RG(RS(SPACE)))) &kp N9>;
-            label = "WEZ_NARROW";
-            wait-ms = <5>;
-        };
-
-        wez_rand: wez_rand {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp RA(RC(RG(RS(SPACE)))) &kp R>;
-            label = "WEZ_RAND";
-            wait-ms = <5>;
-        };
-
-        c_k: c_k {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp C &kp K>;
-            label = "C_K";
-        };
-
-        j_j: j_j {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp J &kp J>;
-            label = "J_J";
-        };
-
+        // ing
         i_n_g: i_n_g {
+            label = "&I_N_G";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp I &kp N &kp G>;
-            label = "I_N_G";
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp I>
+                , <&kp N>
+                , <&kp G>;
         };
 
-        w_h: w_h {
+        // qu
+        c_k: c_k {
+            label = "&C_K";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp SPACE &kp W &kp H>;
-            label = "W_H";
-            wait-ms = <15>;
-            tap-ms = <15>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp C>
+                , <&kp K>;
         };
 
-        w_j: w_j {
+        // jj
+        j_j: j_j {
+            label = "&J_J";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp SPACE &kp W &kp J>;
-            label = "W_J";
-            wait-ms = <15>;
-            tap-ms = <15>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp J>
+                , <&kp J>;
         };
 
-        w_k: w_k {
+        // _wh
+        nvim_win_l: nvim_win_l {
+            label = "&NVIM_WIN_L";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp SPACE &kp W &kp K>;
-            label = "W_K";
-            wait-ms = <15>;
             tap-ms = <15>;
+            wait-ms = <15>;
+            bindings = <&kp SPACE>
+                , <&kp W>
+                , <&kp H>;
         };
 
-        w_l: w_l {
+        // _wj
+        nvim_win_dn: nvim_win_dn {
+            label = "&NVIM_WIN_DN";
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp SPACE &kp W &kp L>;
-            label = "W_L";
-            wait-ms = <15>;
             tap-ms = <15>;
+            wait-ms = <15>;
+            bindings = <&kp SPACE>
+                , <&kp W>
+                , <&kp J>;
+        };
+
+        // _wk
+        nvim_win_up: nvim_win_up {
+            label = "&NVIM_WIN_UP";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <15>;
+            wait-ms = <15>;
+            bindings = <&kp SPACE>
+                , <&kp W>
+                , <&kp K>;
+        };
+
+        // _wl
+        nvim_win_r: nvim_win_r {
+            label = "&NVIM_WIN_R";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <15>;
+            wait-ms = <15>;
+            bindings = <&kp SPACE>
+                , <&kp W>
+                , <&kp L>;
+        };
+
+        // _fw
+        spacefw: spacefw {
+            label = "&SPACEFW";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp SPACE>
+                , <&kp F>
+                , <&kp W>;
+        };
+
+        // _fq
+        spacefq: spacefq {
+            label = "&SPACEFQ";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp SPACE>
+                , <&kp F>
+                , <&kp Q>;
+        };
+
+        // ly
+        l_y: l_y {
+            label = "&L_Y";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp L>
+                , <&kp Y>;
+        };
+
+        // mp
+        m_p: m_p {
+            label = "&M_P";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp M>
+                , <&kp P>;
+        };
+
+        // ry
+        r_y: r_y {
+            label = "&R_Y";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp R>
+                , <&kp Y>;
+        };
+
+        // rm
+        r_m: r_m {
+            label = "&R_M";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp R>
+                , <&kp M>;
+        };
+
+        // sp
+        s_p: s_p {
+            label = "&S_P";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp S>
+                , <&kp P>;
+        };
+
+        // ok
+        o_k: o_k {
+            label = "&O_K";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp O>
+                , <&kp K>;
+        };
+
+        // ow
+        o_w: o_w {
+            label = "&O_W";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp O>
+                , <&kp W>;
+        };
+
+        // ct
+        c_t: c_t {
+            label = "&C_T";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp C>
+                , <&kp T>;
+        };
+
+        // gr
+        g_r: g_r {
+            label = "&G_R";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp G>
+                , <&kp R>;
+        };
+
+        // mb
+        m_b: m_b {
+            label = "&M_B";
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            tap-ms = <5>;
+            wait-ms = <5>;
+            bindings = <&kp M>
+                , <&kp B>;
         };
     };
 
@@ -242,84 +459,106 @@
         compatible = "zmk,keymap";
 
         ALPHA {
+/*
+ *         ╭───────────────╮   ╭───────────────╮
+ *     ╭───╯  -  -  -   -  │   │  -   -  -  -  ╰───╮
+ *     │   b  f  l  c   -  │   │  -   i  o  u   q  │
+ *     │   s  t  r  d      │   │      e  a  h   A2 │
+ *     ╰──────────╮ n   "  │   │ sft spc╭──────────╯
+ *                ╰────────╯   ╰────────╯
+ */
             display-name = "Alphabet";
 
-/*
- *         ╭─────────────────╮   ╭─────────────────╮
- *     ╭───╯   c   l  d  esc │   │ bksp i   o   u  ╰───╮
- *     │   m   s   r  t   q  │   │  y   e   a   h   p  |
- *     |   f  fn cmd  win    │   │      /   ,   .   g  |
- *     ╰────────────╮ n   "  |   | sft spc╭────────────╯
- *                  ╰────────╯   ╰────────╯
- */
-
             bindings = <
-       &ht_ck 0 C   &ht_npi W L  &ht_npi K D  &kp ESCAPE                   &kp BSPC    &ht_ing 0 I              &kp O                   &ht_qu 0 U
-&kp M  &ht_npi J S  &ht_npi V R  &ht_npi B T  &ht_npi TAB Q                &kp Y       &htr RGUI E              &htrs RIGHT_SHIFT A     &htr RALT H            &kp P
-&kp F  &sl 5        &sl 3        &sl 4                                                 &ht_npi BACKSLASH SLASH  &ht LEFT_BRACKET COMMA  &ht RIGHT_BRACKET DOT  &htr RCTRL G
-                    &lt 1 N      &ht_npi DOUBLE_QUOTES SQT                             &sk RIGHT_SHIFT          &lt 2 SPACE
+ &none &none &none &none &none &none &none &none 
+ &ht_mb 0 B &kp F &ht_ly 0 L &ht_ck 0 C &none &none &ht_ing 0 I &ht_ow 0 O &ht_qu 0 U &kp Q
+ &htl LCTRL S &ht_ct 0 T &ht_ry 0 R &kp D &kp E &kp A &kp H &sl ALPHA2
+ &lt SYM N &ht_npi GRAVE SQT &sk RIGHT_SHIFT &lt NAV SPACE
             >;
 
             label = "Alphabet";
         };
 
+        ALPHA2 {
+/*
+ *         ╭───────────────╮   ╭───────────────╮
+ *     ╭───╯  -  -  -   -  │   │  -   -  -  -  ╰───╮
+ *     │  -   z  w  p   -  │   │  -   y  k  x   -  │
+ *     │  ?   j  m  g      │   │      ,  .  v   _  │
+ *     ╰──────────╮ cmd -  │   │ sft alt╭──────────╯
+ *                ╰────────╯   ╰────────╯
+ */
+            display-name = "Alphabet2";
+
+            bindings = <
+ &none &none &none &none &none &none &none &none 
+ &none &kp Z &kp W &kp P &none &none &kp Y &ht_ok 0 K &kp X &none
+ &sk LC(LA(LG(LSHFT))) &ht_jj 0 J &ht_rm 0 M &kp G &ht_npi LS(N1) COMMA &ht_npi LS(FSLH) DOT &kp V &trans
+ &kp LGUI &none &kp RSHFT &kp RALT
+            >;
+
+            label = "Alphabet2";
+        };
+
         SYMNUM {
+/*
+ *         ╭───────────────╮   ╭───────────────╮
+ *     ╭───╯  -  -  -   -  │   │  -   -  -  -  ╰───╮
+ *     │  -  :=  94 tab -  │   │  -   =  ;  _   -  │
+ *     │  5  38  27  16    │   │      (  )  /   _  │
+ *     ╰──────────╮ cmd -  │   │ sft alt╭──────────╯
+ *                ╰────────╯   ╰────────╯
+ */
             display-name = "SymNum";
 
             bindings = <
-                     &ht TILDE GRAVE    &ht COLON SEMICOLON   &ht RIGHT_PARENTHESIS LEFT_PARENTHESIS  &trans                     &sk RGUI            &ht PLUS EQUAL     &ht_npi Z X         &ht UNDERSCORE MINUS
-&ht DOLLAR NUMBER_4  &ht HASH NUMBER_3  &ht AT_SIGN NUMBER_2  &ht EXCLAMATION NUMBER_1                &ht PERCENT N5             &ht CARET NUMBER_6  &kp N0             &ht AMPERSAND N7    &ht ASTERISK N8       &kp N9
-&trans               &trans             &trans                &trans                                                                                 &trans             &none               &trans                &trans
-                                        &trans                &trans                                                                                 &kp RIGHT_SHIFT    &kp RIGHT_ALT
+ &trans &trans &trans &trans &trans &trans &trans &trans 
+ &trans &col_eq &ht_npi N9 N4 &kp TAB &trans &trans &mt LS(EQUAL) EQUAL &ht_npi LS(SEMI) SEMI &ht LS(MINUS) MINUS &trans
+ &mt LS(N5) N5 &ht_npi N8 N3 &ht_npi N7 N2 &ht_npi N6 N1 &ht_npi LBKT LS(N9) &ht_npi RBKT LS(N0) &ht_npi BSLH FSLH &kp N0
+ &trans &trans &kp RSHFT &kp RALT
             >;
 
             label = "SymNum";
         };
 
         VIMNAV {
+/*
+ *         ╭───────────────╮   ╭───────────────╮
+ *     ╭───╯  -  -  -   -  │   │  -  -  -   -  ╰───╮
+ *     │ fq   [  hw  ]  -  │   │  -  %  dn up   -  │
+ *     │ fw alt shf gui    │   │     h  j   k   l  │
+ *     ╰──────────╮ WIN -  │   │  _  _  ╭──────────╯
+ *                ╰────────╯   ╰────────╯
+ */
             display-name = "VimNav";
 
             bindings = <
-                    &kp LG(LEFT_BRACE)  &kp LG(LS(SPACE))  &kp RG(RIGHT_BRACE)  &trans           &kp LEFT_ARROW    &kp LC(D)       &kp LC(U)     &kp PERCENT
-&kp LC(LEFT_ARROW)  &sk LEFT_ALT        &sk LEFT_SHIFT     &sk LEFT_GUI         &trans           &kp H             &kp DOWN_ARROW  &kp UP_ARROW  &kp RIGHT_ARROW  &kp DOLLAR
-&trans              &kp LG(LEFT_ARROW)  &kp LG(TAB)        &kp RG(RIGHT_ARROW)                                     &kp J           &kp K         &kp L            &kp CARET
-                                        &trans             &key_repeat                                             &trans          &trans
+ &trans &trans &trans &trans &trans &trans &trans &trans 
+ &spacefq &kp LS(LG(LBKT)) &kp LG(LS(SPACE)) &kp LS(RG(RBKT)) &trans &trans &kp LS(N5) &kp LC(D) &kp LC(U) &trans
+ &spacefw &sk LALT &sk LSHFT &sk LGUI &ht_npi H LEFT &ht_npi J DOWN &ht_npi K UP &ht_npi L RIGHT
+ &mo WIN &trans &trans &trans
             >; 
 
             label = "VimNav";
         };
 
-        LEADER {
-            bindings = <
-       &kp LG(X)  &none  &kp DELETE  &none      &none      &none  &none      &kp RG(Z)
-&none  &kp LG(S)  &none  &none       &none      &kp RG(C)  &none  &kp RG(A)  &none      &kp RG(V)
-&j_j   &none      &none  &none                             &none  &none      &none      &j_j
-                  &none  &none                             &none  &none
-            >;
-
-            label = "LEAD";
-        };
-
         Window {
+/*
+ *         ╭───────────────╮   ╭───────────────╮
+ *     ╭───╯  -  -   -  -  │   │  -  -  -   -  ╰───╮
+ *     │  -  sm  wl wd  -  │   │  - wu  wr lg   -  │
+ *     │  -   -  vl vd     │   │    vu  vr  -   -  │
+ *     ╰──────────╮ _   _  │   │  _  _  ╭──────────╯
+ *                ╰────────╯   ╰────────╯
+ */
             bindings = <
-       &none  &none      &none   &none                  &kp RS(RA(H))  &kp RS(RA(J))  &kp RS(RA(K))  &kp RS(RA(L))
-&none  &none  &wez_rand  &none   &none                  &w_h           &none          &none          &none          &none
-&j_j   &none  &none      &kp RS(RA(RC(RG(SPACE))))                     &w_j           &w_k           &w_l           &none
-              &none      &wez_narrow                                   &none          &none
+ &none &none &none &none &none &none &none &none
+ &none &kp MINUS &kp LA(LS(H)) &kp LA(LS(J)) &none &none &kp LA(LS(K)) &kp LA(LS(L)) &kp LA(LS(EQUAL)) &none
+ &none &none &nvim_win_l &nvim_win_dn &nvim_win_up &nvim_win_r &none &none
+ &none &none &none &none
             >;
 
             label = "WIN";
-        };
-
-        Fn {
-            bindings = <
-         &kp F13  &kp F12  &kp F11  &kp F15       &kp F16  &kp F20  &kp F17  &kp F18
-&kp F4   &kp F3   &kp F2   &kp F1   &kp F5        &kp F6   &kp F10  &kp F7   &kp F8   &kp F9
-&kp F14  &trans   &trans   &trans                          &trans   &trans   &trans   &kp F19
-                  &trans   &trans                          &trans   &trans
-            >;
-
-            label = "fn";
         };
     };
 
