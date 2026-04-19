@@ -472,7 +472,7 @@
             bindings = <
  &none &none &none &none &none &none &none &none 
  &ht_mb 0 B &kp F &ht_ly 0 L &ht_ck 0 C &none &none &ht_ing 0 I &ht_ow 0 O &ht_qu 0 U &kp Q
- &htl LCTRL S &ht_ct 0 T &ht_ry 0 R &kp D &kp E &kp A &kp H &sl ALPHA2
+ &ht LCTRL S &ht_ct 0 T &ht_ry 0 R &kp D &kp E &kp A &kp H &sl ALPHA2
  &lt SYM N &ht_npi GRAVE SQT &sk RIGHT_SHIFT &lt NAV SPACE
             >;
 
